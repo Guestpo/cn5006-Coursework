@@ -1,0 +1,72 @@
+:root {
+    --blue: #005a9c;
+    --blue-dark: #003d6b;
+    --line: #c9d3dc;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1d2935;
+    background: #f3f6f8;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+a { color: var(--blue); }
+
+:focus-visible { outline: 3px solid #ffb81c; outline-offset: 2px; }
+
+.site-header { background: var(--blue-dark); padding: 1rem 1.5rem 0; }
+
+.site-title { color: #fff; font-size: 1.35rem; font-weight: 600; text-decoration: none; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0 0.25rem; margin-top: 0.75rem; }
+
+nav a { color: #fff; text-decoration: none; padding: 0.6rem 0.75rem; border-bottom: 4px solid transparent; }
+
+nav a:hover { background: var(--blue); }
+
+nav a.active { border-bottom-color: #ffb81c; font-weight: 600; }
+
+main {
+    flex: 1;
+    width: calc(100% - 2rem);
+    max-width: 960px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+main h2 { margin-top: 0; }
+
+footer { padding: 1rem 1.5rem; text-align: center; font-size: 0.875rem; color: #52606d; }
+
+.home-links { list-style: none; padding: 0; margin: 0; }
+
+.home-links li { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+
+.home-links a { font-weight: 600; }
+
+.home-links p { margin: 0.25rem 0 0; }
+
+form { max-width: 420px; }
+
+label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+
+input, select { width: 100%; padding: 0.55rem; font: inherit; border: 1px solid #7b8794; border-radius: 4px; background: #fff; }
+
+button { margin-top: 1rem; padding: 0.6rem 1.25rem; font: inherit; font-weight: 600; color: #fff; background: var(--blue); border: 0; border-radius: 4px; cursor: pointer; }
+
+button:hover { background: var(--blue-dark); }
+
+[role='alert'] { color: #a4161a; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td { padding: 0.6rem; border: 1px solid var(--line); text-align: left; }
+
+th { background: #e6eef5; }

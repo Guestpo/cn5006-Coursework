@@ -27,11 +27,9 @@ function DeletePatient() {
         }
 
         try {
-            const response = await axios.delete('/deletepatient', {
-                data: {
-                    City: city.trim(),
-                    Status: status
-                }
+            const response = await axios.post('/deletepatient', {
+                City: city.trim(),
+                Status: status
             })
 
             setMessage(
