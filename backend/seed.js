@@ -1,4 +1,5 @@
-// Loads a CSV file into the HospitalData collection, REPLACING what is there.
+// Loads a CSV file into a LOCAL test database, REPLACING what is there.
+// It never uses Mongodbconnect.js, because that is the team's shared database.
 // Usage: npm run seed                      (uses data/UKHospitalData.csv)
 //        npm run seed -- path/to/file.csv
 require('dotenv').config({ quiet: true })
@@ -6,7 +7,6 @@ const fs = require('fs')
 const path = require('path')
 const mongoose = require('mongoose')
 const { parse } = require('csv-parse/sync')
-const connectDB = require('./Mongodbconnect')
 const Patient = require('./PatientSchema')
 
 const defaultFile = path.join(__dirname, 'data', 'UKHospitalData.csv')
@@ -52,7 +52,7 @@ const seed = async () => {
         }
     }
 
-    await connectDB()
+    await mongoose.connect('mongodb://127.0.0.1:27017/hospital', { serverSelectionTimeoutMS: 5000 })
     await Patient.deleteMany({})
     await Patient.insertMany(patients)
     console.log(`Imported ${patients.length} patients from ${path.basename(file)}`)

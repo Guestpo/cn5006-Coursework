@@ -131,3 +131,23 @@ test('department stats: one correct row per department', async () => {
         { _id: 'Neurology', PatientCount: 1, AverageLengthOfStay: 4, TotalTreatmentCost: 500 }
     ])
 })
+
+test('length of stay search: only stays above the minimum, at most 10', async () => {
+    const result = await send('GET', '/searchbylengthofstay?department=Cardiology&minStay=4')
+    assert.equal(result.status, 200)
+    assert.deepEqual(result.body.records.map((r) => r.PatientID), ['T2'])
+    await Patient.insertMany(Array.from({ length: 12 }, (_, i) => patient('L' + i, { LengthOfStay: 20 })))
+    const many = await send('GET', '/searchbylengthofstay?department=Cardiology&minStay=4')
+    assert.equal(many.body.records.length, 10)
+    assert.equal(many.body.totalMatches, 13)
+    assert.equal((await send('GET', '/searchbylengthofstay?department=Cardiology')).status, 400)
+})
+
+test('average cost search: returns records only when the average is higher', async () => {
+    const above = await send('GET', '/searchbyavgcost?department=Cardiology&threshold=1999')
+    assert.equal(above.body.records.length, 2)
+    const equal = await send('GET', '/searchbyavgcost?department=Cardiology&threshold=2000')
+    assert.equal(equal.body.conditionMet, false)
+    assert.equal(equal.body.records.length, 0)
+    assert.equal((await send('GET', '/searchbyavgcost?department=Nowhere&threshold=1')).status, 404)
+})

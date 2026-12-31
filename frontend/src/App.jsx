@@ -1,15 +1,17 @@
 // Task 2.8: React Router application that joins all the components together
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Layout from './components/Layout'
+import AddPatient from './AddPatient'
+import UpdatePatient from './UpdatePatient'
+import LengthOfStaySearch from './LengthOfStaySearch'
+import AverageCostSearch from './AverageCostSearch'
 import DepartmentCost from './components/DepartmentCost'
 import DeletePatient from './components/DeletePatient'
 import DepartmentStats from './components/DepartmentStats'
 import Home from './pages/Home'
-import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
 import ErrorPage from './pages/ErrorPage'
 
-// To add a finished component: import it above, then replace its <ComingSoon />
 const router = createBrowserRouter([
     {
         path: '/',
@@ -18,15 +20,15 @@ const router = createBrowserRouter([
         children: [
             { index: true, element: <Home /> },
             // Person 1
-            { path: 'add-patient', element: <ComingSoon title="Add Patient" /> },
-            { path: 'update-patient', element: <ComingSoon title="Update Patient" /> },
+            { path: 'add-patient', element: <AddPatient /> },
+            { path: 'update-patient', element: <UpdatePatient /> },
             // Person 2
             { path: 'department-cost', element: <DepartmentCost /> },
             { path: 'delete-patient', element: <DeletePatient /> },
             { path: 'department-stats', element: <DepartmentStats /> },
             // Person 3
-            { path: 'stay-search', element: <ComingSoon title="Length of Stay Search" /> },
-            { path: 'cost-search', element: <ComingSoon title="Average Cost Search" /> },
+            { path: 'stay-search', element: <LengthOfStaySearch /> },
+            { path: 'cost-search', element: <AverageCostSearch /> },
             // Any other address
             { path: '*', element: <NotFound /> }
         ]
