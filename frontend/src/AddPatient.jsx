@@ -12,8 +12,8 @@ function AddPatient() {
   const [state, setState] = useState(emptyPatient)
   const [message, setMessage] = useState('')
 
-  // on your own laptop this would be "http://localhost:5000/"
-  let url = 'https://zany-yodel-77jvx44xr5wv2wrxx-5000.app.github.dev/'
+  // main.jsx adds the backend address in front of this
+  let url = '/'
 
   const handleChange = (e) => {
     const value = e.target.value

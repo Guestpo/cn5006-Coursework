@@ -14,7 +14,7 @@ function UpdatePatient() {
   const [state, setState] = useState(emptyPatient)
   const [message, setMessage] = useState('')
 
-  let url = 'https://zany-yodel-77jvx44xr5wv2wrxx-5000.app.github.dev/'
+  let url = '/'
 
   const handleChange = (e) => {
     const value = e.target.value

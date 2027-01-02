@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 
-const API_BASE = 'https://zany-yodel-77jvx44xr5wv2wrxx-5000.app.github.dev/'
+const API_BASE = '/'
 
 const DEPARTMENTS = [
   'Cardiology', 'Dermatology', 'Emergency Medicine', 'ENT',
